@@ -3,120 +3,141 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ultravox Audio</title>
-<meta name="description" content="Les plugins pour Mac de Saan : ULTRAVOX, ULTRASYNTH, ULTRAFX, ULTRAMASTER et ULTRATOP.">
-<link rel="icon" href="img/favicon.png">
+<title>ULTRA · plugins et apps pour Mac</title>
+<meta name="description" content="La suite ULTRA de Saan : ULTRAVOX, ULTRASYNTH, ULTRAFX, ULTRAMASTER, ULTRATOP, ULTRADAFT, ULTRASHOW, ULTRABOUNCE et ULTRAREMOTE.">
+<meta property="og:title" content="ULTRA · plugins et apps pour Mac"><meta property="og:description" content="La suite ULTRA de Saan : ULTRAVOX, ULTRASYNTH, ULTRAFX, ULTRAMASTER, ULTRATOP, ULTRADAFT, ULTRASHOW, ULTRABOUNCE et ULTRAREMOTE.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23ff9a3c'/%3E%3Cstop offset='.5' stop-color='%23ff4f8b'/%3E%3Cstop offset='1' stop-color='%239b6bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='%231a2047'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='800' font-size='28' text-anchor='middle' fill='url(%23g)'%3EU%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..900&family=JetBrains+Mono:wght@400;500&display=swap">
-<style>
-:root{--ink:#050911;--text:#e9effa;--muted:#93a3c0;--faint:#5f6f8c;--line:rgba(150,185,255,.14);
-  --f:"Inter",ui-sans-serif,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;color-scheme:dark}
-*{box-sizing:border-box}
-html,body{min-height:100%}
-body{margin:0;background:var(--ink);color:var(--text);font-family:var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden;
-  display:flex;flex-direction:column;min-height:100svh}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit}
-:focus-visible{outline:2px solid #9fd0ff;outline-offset:4px;border-radius:12px}
-.liquid{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--ink)}
-.liquid span{position:absolute;pointer-events:none}
-.lq{inset:-18%;background:url("img/liquid.jpg") center/cover no-repeat;will-change:transform}
-.lq1{animation:flowA 38s ease-in-out infinite alternate}
-.lq2{opacity:.55;mix-blend-mode:screen;transform:scaleX(-1);animation:flowB 52s ease-in-out infinite alternate;filter:hue-rotate(-18deg) saturate(1.3)}
-@keyframes flowA{0%{transform:translate3d(-3%,-2%,0) scale(1.05) rotate(-2deg)}50%{transform:translate3d(3%,2%,0) scale(1.15) rotate(2deg)}100%{transform:translate3d(-1%,4%,0) scale(1.08) rotate(-1deg)}}
-@keyframes flowB{0%{transform:scaleX(-1) translate3d(4%,3%,0) scale(1.12) rotate(3deg)}50%{transform:scaleX(-1) translate3d(-4%,-3%,0) scale(1.04) rotate(-3deg)}100%{transform:scaleX(-1) translate3d(2%,-5%,0) scale(1.18) rotate(1deg)}}
-.glow{width:60vmax;height:60vmax;border-radius:50%;filter:blur(60px);mix-blend-mode:screen;opacity:.5}
-.g1{left:-20vmax;top:-10vmax;background:radial-gradient(circle,rgba(40,120,255,.55),transparent 65%);animation:blobA 24s ease-in-out infinite alternate}
-.g2{right:-20vmax;bottom:-15vmax;background:radial-gradient(circle,rgba(255,74,74,.32),transparent 65%);animation:blobB 31s ease-in-out infinite alternate}
-@keyframes blobA{to{transform:translate3d(12vw,10vh,0) scale(1.15)}}
-@keyframes blobB{to{transform:translate3d(-12vw,-10vh,0) scale(.9)}}
-.vig{inset:0;background:radial-gradient(120% 90% at 50% 40%,rgba(5,9,17,0) 0%,rgba(5,9,17,.45) 60%,var(--ink) 100%)}
-
-header{padding:28px max(16px,4vw) 0;text-align:center}
-.house{margin:0;font-family:var(--mono);font-size:.75rem;letter-spacing:.32em;color:#9fd0ff}
-h1{margin:.9rem 0 0;font-size:clamp(1.35rem,2.4vw,1.9rem);font-weight:700;letter-spacing:-.01em;color:var(--text)}
-.sub{margin:.5rem auto 0;max-width:36rem;color:var(--muted);font-size:clamp(.95rem,1.3vw,1.05rem)}
-
-main{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));align-items:start;gap:clamp(.5rem,1.5vw,1.5rem);padding:clamp(2rem,5vh,3.5rem) max(16px,4vw);max-width:1500px;margin:0 auto;width:100%}
-.prod{--c:#5aa9ff;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.1rem;text-decoration:none;padding:clamp(1.5rem,3vw,2.5rem) 1rem;border-radius:28px;
-  transition:transform .5s cubic-bezier(.2,.7,.2,1),background-color .4s;animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
-.prod:nth-child(2){animation-delay:.08s}.prod:nth-child(3){animation-delay:.16s}.prod:nth-child(4){animation-delay:.24s}.prod:nth-child(5){animation-delay:.32s}
-@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
-.logo{position:relative;width:clamp(120px,11vw,170px);aspect-ratio:1;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.logo::before{content:"";position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 55%,transparent),transparent);
-  filter:blur(24px);opacity:.45;transition:opacity .5s,transform .6s}
-.logo img{position:relative;width:100%;border-radius:22%;box-shadow:0 30px 80px -25px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.06);animation:float 7s ease-in-out infinite alternate}
-.prod:nth-child(even) .logo img{animation-delay:-3.5s}
-@keyframes float{from{transform:translateY(-6px) rotate(-1.5deg)}to{transform:translateY(8px) rotate(1.5deg)}}
-.name{margin:.4rem 0 0;font-weight:800;font-size:clamp(1.15rem,1.7vw,1.6rem);letter-spacing:.16em;padding-left:.22em;line-height:1;
-  background:linear-gradient(180deg,#fff 20%,color-mix(in srgb,var(--c) 45%,#cfe0ff) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.kind{margin:0;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;white-space:nowrap;color:var(--c)}
-.desc{margin:0;max-width:24rem;color:#c3cee3;font-size:clamp(.95rem,1.2vw,1.05rem);line-height:1.55}
-.go{display:inline-flex;align-items:center;gap:.6rem;margin-top:.4rem;padding:.8rem 1.3rem;border-radius:999px;font-weight:700;font-size:.95rem;
-  border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);background:rgba(10,16,30,.7);transition:background-color .3s,gap .3s}
-.go i{font-style:normal;transition:transform .3s}
-.prod:hover .logo{transform:translateY(-8px) scale(1.04)}
-.prod:hover .logo::before{opacity:.9;transform:scale(1.1)}
-.prod:hover .go{background:color-mix(in srgb,var(--c) 26%,#0a101e)}
-.prod:hover .go i{transform:translateX(4px)}
-.prod:active .logo{transform:scale(.98)}
-footer a{color:#9fd0ff;text-decoration:none}footer a:hover{text-decoration:underline}
-.bundle{margin:0 auto 2rem;text-align:center;padding:0 16px}.bundle a{display:inline-flex;gap:.5rem;align-items:center;padding:.8rem 1.4rem;border-radius:999px;border:1px solid rgba(150,185,255,.25);background:rgba(10,16,30,.6);text-decoration:none;color:#c3cee3;font-size:.98rem}.bundle a b{color:#fff}.bundle a i{font-style:normal}.bundle a:hover{border-color:rgba(150,185,255,.5)}
-footer{line-height:2;padding:0 16px calc(24px + env(safe-area-inset-bottom,0px));text-align:center;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;color:var(--faint)}
-@media (max-width:760px){
-  main{grid-template-columns:1fr 1fr;gap:.4rem}
-  .logo{width:min(120px,30vw)}
-  .desc{display:none}
-}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="css/ultra.css">
 </head>
 <body>
-
-<div class="liquid" aria-hidden="true"><span class="lq lq1"></span><span class="lq lq2"></span><span class="glow g1"></span><span class="glow g2"></span><span class="vig"></span></div>
-<header>
-  <p class="house">ULTRAVOX AUDIO · PAR SAAN</p>
-  <h1>Des plugins pour Mac, faits par un ingé son</h1>
-  <p class="sub">Choisis un plugin pour découvrir tous ses réglages, l'essayer et l'acheter.</p>
-</header>
+<div class="haze" aria-hidden="true"></div>
+<header class="top"><div class="wrap">
+<a class="wm" href="index.html">ULTRA<small>PAR SAAN</small></a>
+<nav class="nav" aria-label="Pages"><a href="index.html#plugins">Plugins</a><a href="index.html#apps">Apps</a><a href="acheter.html#bundles">Bundles</a><a href="contact.html">Contact</a></nav>
+<a class="pill brand" href="acheter.html#allaccess"><span class="lg">Tout débloquer · </span>12,99 €/mois</a>
+</div></header>
 <main>
-  <a class="prod voice" href="ultravox/index.html" style="--c:#5aa9ff" aria-label="ULTRAVOX, 59 euros : voir">
-    <span class="logo"><img src="img/logo-ultravox.png" alt="" width="512" height="512"></span>
-    <p class="kind">VOCAL CHANNEL · 59 €</p>
-    <p class="name">ULTRAVOX</p>
-    <p class="desc">Toute la chaîne vocale : préampli, autotune, EQ, six compresseurs, de-esser et effets.</p>
-    <span class="go">Découvrir <i>→</i></span>
-  </a>
-  <a class="prod synth" href="ultrasynth/index.html" style="--c:#ff4a4a" aria-label="ULTRASYNTH, 69 euros : voir">
-    <span class="logo"><img src="img/logo-ultrasynth.png" alt="" width="512" height="512"></span>
-    <p class="kind">POLY SYNTH · 69 €</p>
-    <p class="name">ULTRASYNTH</p>
-    <p class="desc">Un synthé polyphonique binaural : pads ronds, keys chics, reese grasses.</p>
-    <span class="go">Découvrir <i>→</i></span>
-  </a>
-  <a class="prod fx" href="acheter.html#ultrafx" style="--c:#7d8bff" aria-label="ULTRAFX, 49 euros : voir">
-    <span class="logo"><img src="img/logo-ultrafx.webp" alt="" width="512" height="512"></span>
-    <p class="kind">RACK D'EFFETS · 49 €</p>
-    <p class="name">ULTRAFX</p>
-    <p class="desc">Un rack de 8 emplacements avec les modules d'ULTRAVOX et d'ULTRASYNTH, dans l'ordre que tu veux.</p>
-    <span class="go">Découvrir <i>→</i></span>
-  </a>
-  <a class="prod master" href="acheter.html#ultramaster" style="--c:#3fd0c9" aria-label="ULTRAMASTER, 49 euros : voir">
-    <span class="logo"><img src="img/logo-ultramaster.webp" alt="" width="512" height="512"></span>
-    <p class="kind">MASTERING · 49 €</p>
-    <p class="name">ULTRAMASTER</p>
-    <p class="desc">Sept modules de mastering : EQ M/S, EQ dynamique, glue, imager, clipper, maximizer, limiteur.</p>
-    <span class="go">Découvrir <i>→</i></span>
-  </a>
-  <a class="prod top" href="acheter.html#ultratop" style="--c:#ffb347" aria-label="ULTRATOP, 29 euros : voir">
-    <span class="logo"><img src="img/logo-ultratop.webp" alt="" width="512" height="512"></span>
-    <p class="kind">TOPLINE · 29 €</p>
-    <p class="name">ULTRATOP</p>
-    <p class="desc">Il analyse ton instru et compose des mélodies dans 6 styles, chantées par une voix virtuelle.</p>
-    <span class="go">Découvrir <i>→</i></span>
-  </a>
+
+<section class="hero"><div class="wrap">
+  <p class="eyebrow reveal">La suite ULTRA · par Saan</p>
+  <h1 class="reveal">Le son d'un studio,<br><span class="grad">dans ton Mac.</span></h1>
+  <p class="lead reveal">Neuf outils pensés par un ingé son : une chaîne vocale qui se règle toute seule, un synthé binaural, du mastering, de l'IA pour tes toplines, et des apps pour tes lives Ableton.</p>
+  <div class="cta reveal"><a class="pill brand" href="#plugins">Voir les plugins</a><a class="pill ghost" href="acheter.html#allaccess">Tout pour 12,99 €/mois</a></div>
+  <div class="stage reveal"><div class="frame back" aria-hidden="true"><img src="img/shot-ultrasynth.webp" alt="" width="1592" height="900"></div><div class="frame front"><img src="img/shot-ultravox.webp" alt="Interface d'ULTRAVOX : l'autotune écoute la voix et détecte sa tonalité" width="1592" height="900"></div></div>
+  <div class="dock" aria-label="Tous les outils"><a href="p/ultravox.html" title="ULTRAVOX"><span class="ico " style="--a:#ff9a3c;--b:#9b6bff;--g:linear-gradient(110deg,#ff9a3c,#ff4f8b,#9b6bff)" aria-hidden="true"><b>UV</b><i>ULTRAVOX</i></span></a><a href="p/ultrasynth.html" title="ULTRASYNTH"><span class="ico " style="--a:#ff5a5f;--b:#ffae3c;--g:linear-gradient(110deg,#ff5a5f,#ffae3c)" aria-hidden="true"><b>US</b><i>ULTRASYNTH</i></span></a><a href="p/ultrafx.html" title="ULTRAFX"><span class="ico " style="--a:#b07bff;--b:#4f7dff;--g:linear-gradient(110deg,#b07bff,#4f7dff)" aria-hidden="true"><b>UF</b><i>ULTRAFX</i></span></a><a href="p/ultramaster.html" title="ULTRAMASTER"><span class="ico " style="--a:#e9eeff;--b:#8fa6ff;--g:linear-gradient(110deg,#e9eeff,#8fa6ff)" aria-hidden="true"><b>UM</b><i>ULTRAMASTER</i></span></a><a href="p/ultratop.html" title="ULTRATOP"><span class="ico " style="--a:#ffd84a;--b:#ff8a3c;--g:linear-gradient(110deg,#ffd84a,#ff8a3c)" aria-hidden="true"><b>UT</b><i>ULTRATOP</i></span></a><a href="p/ultradaft.html" title="ULTRADAFT"><span class="ico " style="--a:#2ee6a6;--b:#3fb8ff;--g:linear-gradient(110deg,#2ee6a6,#3fb8ff)" aria-hidden="true"><b>UD</b><i>ULTRADAFT</i></span></a><a href="p/ultrashow.html" title="ULTRASHOW"><span class="ico " style="--a:#ff5ca8;--b:#9b6bff;--g:linear-gradient(110deg,#ff5ca8,#9b6bff)" aria-hidden="true"><b>USH</b><i>ULTRASHOW</i></span></a><a href="p/ultrabounce.html" title="ULTRABOUNCE"><span class="ico " style="--a:#c6ff4a;--b:#2ee6a6;--g:linear-gradient(110deg,#c6ff4a,#2ee6a6)" aria-hidden="true"><b>UB</b><i>ULTRABOUNCE</i></span></a><a href="p/ultraremote.html" title="ULTRAREMOTE"><span class="ico " style="--a:#5bc0ff;--b:#b07bff;--g:linear-gradient(110deg,#5bc0ff,#b07bff)" aria-hidden="true"><b>UR</b><i>ULTRAREMOTE</i></span></a></div>
+</div></section>
+
+<section id="plugins"><div class="wrap">
+  <div class="sh"><p class="eyebrow">Plugins · VST3 · AU</p><h2>Six plugins, une seule famille.</h2><p class="lead">Même DA, même rigueur sur le son. Chaque plugin s'essaie 14 jours.</p></div>
+  <div class="grid"><a class="card" href="p/ultravox.html">
+  <span class="ico ic" style="--a:#ff9a3c;--b:#9b6bff;--g:linear-gradient(110deg,#ff9a3c,#ff4f8b,#9b6bff)" aria-hidden="true"><b>UV</b><i>ULTRAVOX</i></span>
+  <div class="row"><h3>ULTRAVOX</h3><span class="pr">59 €</span></div>
+  <span class="k" style="color:#ff9a3c">Chaîne vocale</span>
+  <p>Préampli, autotune, EQ, six compresseurs, de-esser et seize effets. L&#x27;AUTO MIX écoute ta voix et règle la chaîne pour toi.</p>
+  <span class="row"><span class="bar" style="background:linear-gradient(100deg,#ff9a3c,#ff4f8b,#9b6bff)"></span></span>
+</a><a class="card" href="p/ultrasynth.html">
+  <span class="ico ic" style="--a:#ff5a5f;--b:#ffae3c;--g:linear-gradient(110deg,#ff5a5f,#ffae3c)" aria-hidden="true"><b>US</b><i>ULTRASYNTH</i></span>
+  <div class="row"><h3>ULTRASYNTH</h3><span class="pr">69 €</span></div>
+  <span class="k" style="color:#ff5a5f">Synthé polyphonique</span>
+  <p>Deux oscillateurs, filtre ladder saturé, moteur granulaire, Halftime, Kick et dix effets. 57 presets prêts à jouer.</p>
+  <span class="row"><span class="bar" style="background:linear-gradient(100deg,#ff5a5f,#ffae3c)"></span></span>
+</a><a class="card" href="p/ultrafx.html">
+  <span class="ico ic" style="--a:#b07bff;--b:#4f7dff;--g:linear-gradient(110deg,#b07bff,#4f7dff)" aria-hidden="true"><b>UF</b><i>ULTRAFX</i></span>
+  <div class="row"><h3>ULTRAFX</h3><span class="pr">49 €</span></div>
+  <span class="k" style="color:#b07bff">Rack d&#x27;effets</span>
+  <p>Glisse les modules dans l&#x27;ordre que tu veux, chacun avec son moteur et son interface d&#x27;origine.</p>
+  <span class="row"><span class="bar" style="background:linear-gradient(100deg,#b07bff,#4f7dff)"></span></span>
+</a><a class="card" href="p/ultramaster.html">
+  <span class="ico ic" style="--a:#e9eeff;--b:#8fa6ff;--g:linear-gradient(110deg,#e9eeff,#8fa6ff)" aria-hidden="true"><b>UM</b><i>ULTRAMASTER</i></span>
+  <div class="row"><h3>ULTRAMASTER</h3><span class="pr">49 €</span></div>
+  <span class="k" style="color:#e9eeff">Mastering</span>
+  <p>EQ M/S, EQ dynamique, glue, imager multibande, clipper, maximizer et limiteur true-peak.</p>
+  <span class="row"><span class="bar" style="background:linear-gradient(100deg,#e9eeff,#8fa6ff)"></span></span>
+</a><a class="card" href="p/ultratop.html">
+  <span class="ico ic" style="--a:#ffd84a;--b:#ff8a3c;--g:linear-gradient(110deg,#ffd84a,#ff8a3c)" aria-hidden="true"><b>UT</b><i>ULTRATOP</i></span>
+  <div class="row"><h3>ULTRATOP</h3><span class="pr">39 €</span></div>
+  <span class="k" style="color:#ffd84a">Topline par IA</span>
+  <p>Il analyse ton instru, écrit les paroles et génère plusieurs prises chantées, en local sur ton Mac.</p>
+  <span class="row"><span class="bar" style="background:linear-gradient(100deg,#ffd84a,#ff8a3c)"></span></span>
+</a><a class="card" href="p/ultradaft.html">
+  <span class="ico ic" style="--a:#2ee6a6;--b:#3fb8ff;--g:linear-gradient(110deg,#2ee6a6,#3fb8ff)" aria-hidden="true"><b>UD</b><i>ULTRADAFT</i></span>
+  <div class="row"><h3>ULTRADAFT</h3><span class="pr">39 €</span></div>
+  <span class="k" style="color:#2ee6a6">Talkbox et vocoder</span>
+  <p>Joue les notes au clavier, laisse-le suivre ta voix, ou branche ton propre synthé.</p>
+  <span class="row"><span class="bar" style="background:linear-gradient(100deg,#2ee6a6,#3fb8ff)"></span></span>
+</a></div>
+</div></section>
+
+<section><div class="wrap spot">
+  <div class="txt"><p class="eyebrow" style="color:#ff4f8b">ULTRAVOX · v2.2</p><h2>Toute la chaîne vocale dans un seul plugin, réglée par l&#x27;oreille d&#x27;un ingé son.</h2>
+  <ul><li><span><b>AUTO MIX</b> · Il écoute ta voix et règle toute la chaîne : niveau, EQ, compression, de-essing. Tu repars de là, ou tu gardes tel quel.</span></li><li><span><b>Autotune et Auto Key</b> · Correction en temps réel, mode basse latence pour enregistrer, et détection de la tonalité en écoutant la voix.</span></li><li><span><b>Préampli et EQ</b> · Préampli classe A avec EQ console, puis un EQ de caractère jusqu&#x27;à 15 points avec analyseur en direct.</span></li><li><span><b>Six compresseurs</b> · Clean, VCA, FET, Opto, Tube et Vari-Mu, chacun avec sa propre façade, plus UltraComp, Gate et De-esser.</span></li></ul>
+  <div class="cta" style="margin-top:.6rem"><a class="pill brand" href="p/ultravox.html">Découvrir ULTRAVOX</a><span class="pill ghost" style="cursor:default">59 €</span></div></div>
+  <div class="shot"><img src="img/shot-ultravox.webp" alt="Interface d'ULTRAVOX" width="1592" height="900" loading="lazy"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap spot rev">
+  <div class="txt"><p class="eyebrow" style="color:#ff5a5f">ULTRASYNTH · v1.1</p><h2>Un synthé binaural taillé pour les pads ronds, les keys chics et les reese grasses.</h2>
+  <ul><li><span><b>Moteur binaural</b> · Chaque voix joue gauche et droite légèrement désaccordées : le « large » des pads et des reese, sans perdre le mono.</span></li><li><span><b>Oscillateurs et filtre</b> · Deux oscillateurs anti-aliasés, unisson 1 à 7, sub, bruit, X-Mod, sync, ring, et un filtre ladder 4 pôles saturé.</span></li><li><span><b>UEFX granulaire</b> · Jusqu&#x27;à 128 grains relus, transposés, inversés et noyés dans un nuage. Dix scènes prêtes.</span></li><li><span><b>Halftime et Kick</b> · Ralenti calé sur le tempo et ducking façon sidechain, huit courbes, déclenché par le tempo ou les notes.</span></li></ul>
+  <div class="cta" style="margin-top:.6rem"><a class="pill brand" href="p/ultrasynth.html">Découvrir ULTRASYNTH</a><span class="pill ghost" style="cursor:default">69 €</span></div></div>
+  <div class="shot"><img src="img/shot-ultrasynth.webp" alt="Interface d'ULTRASYNTH" width="1592" height="900" loading="lazy"></div>
+</div></section>
+
+<section id="apps"><div class="wrap">
+  <div class="sh"><p class="eyebrow">Apps · Ableton Live</p><h2>Pour la scène et la livraison.</h2><p class="lead">Prépare ton live en quelques minutes, exporte tes stems sans y passer la nuit, pilote Live depuis l'iPad.</p></div>
+  <div class="grid"><a class="card" href="p/ultrashow.html">
+  <span class="ico ic" style="--a:#ff5ca8;--b:#9b6bff;--g:linear-gradient(110deg,#ff5ca8,#9b6bff)" aria-hidden="true"><b>USH</b><i>ULTRASHOW</i></span>
+  <div class="row"><h3>ULTRASHOW</h3><span class="pr">49 €</span></div>
+  <span class="k" style="color:#ff5ca8">Préparation de live</span>
+  <p>Groupes, routing, click in-ears, marqueurs, volumes égalisés et un écran de scène suivi en direct.</p>
+  <span class="row"><span class="bar" style="background:linear-gradient(100deg,#ff5ca8,#9b6bff)"></span></span>
+</a><a class="card" href="p/ultrabounce.html">
+  <span class="ico ic" style="--a:#c6ff4a;--b:#2ee6a6;--g:linear-gradient(110deg,#c6ff4a,#2ee6a6)" aria-hidden="true"><b>UB</b><i>ULTRABOUNCE</i></span>
+  <div class="row"><h3>ULTRABOUNCE</h3><span class="pr">29 €</span></div>
+  <span class="k" style="color:#c6ff4a">Export de stems</span>
+  <p>Choisis tes pistes et tes bus, lance, va prendre un café. Ton projet est remis exactement comme avant.</p>
+  <span class="row"><span class="bar" style="background:linear-gradient(100deg,#c6ff4a,#2ee6a6)"></span></span>
+</a><a class="card" href="p/ultraremote.html">
+  <span class="ico ic" style="--a:#5bc0ff;--b:#b07bff;--g:linear-gradient(110deg,#5bc0ff,#b07bff)" aria-hidden="true"><b>UR</b><i>ULTRAREMOTE</i></span>
+  <div class="row"><h3>ULTRAREMOTE</h3><span class="pr">19 €</span></div>
+  <span class="k" style="color:#5bc0ff">Télécommande iPad</span>
+  <p>Session, mixer, devices, piano roll, clavier et pads, navigateur, et même les interfaces de tes plugins.</p>
+  <span class="row"><span class="bar" style="background:linear-gradient(100deg,#5bc0ff,#b07bff)"></span><span class="soon">BIENTÔT</span></span>
+</a></div>
+</div></section>
+
+<section id="bundles"><div class="wrap">
+  <div class="sh"><p class="eyebrow">Bundles et abonnement</p><h2>Prends <span class="grad">tout</span>, ou ce qu'il te faut.</h2></div>
+  <div class="plans"><section class="plan hot" id="allaccess"><p class="eyebrow">Abonnement</p><h3>ALL ACCESS</h3>
+<div class="icons"><span class="ico mini" style="--a:#ff9a3c;--b:#9b6bff;--g:linear-gradient(110deg,#ff9a3c,#ff4f8b,#9b6bff)" aria-hidden="true"><b>UV</b><i>ULTRAVOX</i></span><span class="ico mini" style="--a:#ff5a5f;--b:#ffae3c;--g:linear-gradient(110deg,#ff5a5f,#ffae3c)" aria-hidden="true"><b>US</b><i>ULTRASYNTH</i></span><span class="ico mini" style="--a:#b07bff;--b:#4f7dff;--g:linear-gradient(110deg,#b07bff,#4f7dff)" aria-hidden="true"><b>UF</b><i>ULTRAFX</i></span><span class="ico mini" style="--a:#e9eeff;--b:#8fa6ff;--g:linear-gradient(110deg,#e9eeff,#8fa6ff)" aria-hidden="true"><b>UM</b><i>ULTRAMASTER</i></span><span class="ico mini" style="--a:#ffd84a;--b:#ff8a3c;--g:linear-gradient(110deg,#ffd84a,#ff8a3c)" aria-hidden="true"><b>UT</b><i>ULTRATOP</i></span><span class="ico mini" style="--a:#2ee6a6;--b:#3fb8ff;--g:linear-gradient(110deg,#2ee6a6,#3fb8ff)" aria-hidden="true"><b>UD</b><i>ULTRADAFT</i></span><span class="ico mini" style="--a:#ff5ca8;--b:#9b6bff;--g:linear-gradient(110deg,#ff5ca8,#9b6bff)" aria-hidden="true"><b>USH</b><i>ULTRASHOW</i></span><span class="ico mini" style="--a:#c6ff4a;--b:#2ee6a6;--g:linear-gradient(110deg,#c6ff4a,#2ee6a6)" aria-hidden="true"><b>UB</b><i>ULTRABOUNCE</i></span></div>
+<p class="price">12,99 €<small>/mois</small></p>
+<ul><li>Les 8 plugins et apps Mac, et les prochains</li><li>Toutes les mises à jour comprises</li><li>Sans engagement, annulable à tout moment</li><li>2 Mac, clé envoyée par e-mail</li></ul>
+<a class="pill brand" aria-disabled="true" role="link">Ventes ouvertes très bientôt</a></section><section class="plan" id="duo"><p class="eyebrow">Bundle</p><h3>DUO</h3>
+<div class="icons"><span class="ico mini" style="--a:#ff9a3c;--b:#9b6bff;--g:linear-gradient(110deg,#ff9a3c,#ff4f8b,#9b6bff)" aria-hidden="true"><b>UV</b><i>ULTRAVOX</i></span><span class="ico mini" style="--a:#ff5a5f;--b:#ffae3c;--g:linear-gradient(110deg,#ff5a5f,#ffae3c)" aria-hidden="true"><b>US</b><i>ULTRASYNTH</i></span></div>
+<p class="price">89 €<s>128 €</s></p>
+<ul><li>ULTRAVOX + ULTRASYNTH</li><li>La voix et le synthé.</li><li>39 € d'économie, une seule clé</li><li>Licence à vie, 2 Mac</li></ul>
+<a class="pill brand" aria-disabled="true" role="link">Ventes ouvertes très bientôt</a></section><section class="plan" id="studio"><p class="eyebrow">Bundle</p><h3>STUDIO</h3>
+<div class="icons"><span class="ico mini" style="--a:#ff9a3c;--b:#9b6bff;--g:linear-gradient(110deg,#ff9a3c,#ff4f8b,#9b6bff)" aria-hidden="true"><b>UV</b><i>ULTRAVOX</i></span><span class="ico mini" style="--a:#ff5a5f;--b:#ffae3c;--g:linear-gradient(110deg,#ff5a5f,#ffae3c)" aria-hidden="true"><b>US</b><i>ULTRASYNTH</i></span><span class="ico mini" style="--a:#e9eeff;--b:#8fa6ff;--g:linear-gradient(110deg,#e9eeff,#8fa6ff)" aria-hidden="true"><b>UM</b><i>ULTRAMASTER</i></span></div>
+<p class="price">150 €<s>177 €</s></p>
+<ul><li>ULTRAVOX + ULTRASYNTH + ULTRAMASTER</li><li>De la prise de voix au master.</li><li>27 € d'économie, une seule clé</li><li>Licence à vie, 2 Mac</li></ul>
+<a class="pill brand" aria-disabled="true" role="link">Ventes ouvertes très bientôt</a></section><section class="plan" id="ableton"><p class="eyebrow">Bundle</p><h3>ABLETON</h3>
+<div class="icons"><span class="ico mini" style="--a:#ff5ca8;--b:#9b6bff;--g:linear-gradient(110deg,#ff5ca8,#9b6bff)" aria-hidden="true"><b>USH</b><i>ULTRASHOW</i></span><span class="ico mini" style="--a:#c6ff4a;--b:#2ee6a6;--g:linear-gradient(110deg,#c6ff4a,#2ee6a6)" aria-hidden="true"><b>UB</b><i>ULTRABOUNCE</i></span></div>
+<p class="price">59 €<s>78 €</s></p>
+<ul><li>ULTRASHOW + ULTRABOUNCE</li><li>Pour préparer tes lives et livrer tes stems.</li><li>19 € d'économie, une seule clé</li><li>Licence à vie, 2 Mac</li></ul>
+<a class="pill brand" aria-disabled="true" role="link">Ventes ouvertes très bientôt</a></section></div>
+  <p class="note" style="margin-top:1.4rem">Prix TTC. Tous les produits sont aussi vendus à l'unité : <a href="acheter.html">voir tous les prix</a>.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sh"><h2>Questions</h2></div>
+  <div class="faq"><details><summary>Comment je reçois mon achat ?</summary><p>Après le paiement, tu reçois par e-mail ta facture, ta clé de licence et le lien de téléchargement. Pas de compte à créer.</p></details><details><summary>Je peux essayer avant d&#x27;acheter ?</summary><p>Oui : sans clé, chaque plugin et chaque app Mac fonctionne en entier pendant 14 jours.</p></details><details><summary>Sur combien de Mac ?</summary><p>Une licence s&#x27;active sur 2 Mac et reste valable à vie, avec les mises à jour gratuites de la même version majeure.</p></details><details><summary>Ça marche sur quel Mac ?</summary><p>macOS 11 ou plus récent, Apple Silicon et Intel. Les plugins sont en VST3 et AU, la plupart aussi en application autonome.</p></details><details><summary>Je peux être remboursé ?</summary><p>Oui, sous 14 jours après l&#x27;achat, tant que la clé n&#x27;a pas été activée. Écris à contact@majorelmusic.com.</p></details></div>
+</div></section>
 </main>
-<p class="bundle"><a href="acheter.html#bundles"><b>Bundles</b> dès 89 € <i>·</i> <b>ULTRA ALL ACCESS</b> : tous les plugins pour 12,99 €/mois <i>→</i></a></p>
-<footer>macOS 11+ · Apple Silicon &amp; Intel · VST3 · AU · Standalone<br><a href="acheter.html">Acheter</a> · <a href="cgv.html">CGV et remboursements</a> · <a href="contact.html">Contact</a></footer>
+<footer><div class="wrap">
+<p style="margin:0">ULTRA · plugins et apps pour Mac, conçus par Saan, artiste, compositeur, réalisateur et ingénieur du son.</p>
+<nav aria-label="Liens"><a href="acheter.html">Acheter</a><a href="cgv.html">CGV et remboursements</a><a href="contact.html">Contact</a></nav>
+</div></footer>
+<script>document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-copy');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copié'},function(){var r=document.createRange();r.selectNodeContents(b.previousElementSibling);var s=getSelection();s.removeAllRanges();s.addRange(r)})})});</script>
 </body>
 </html>
